@@ -1,0 +1,35 @@
+import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    in-out property<int> counter: 0;
+    
+    callback increment();
+    callback decrement();
+    
+    VerticalBox {
+        Text {
+            text: "Counter: " + counter;
+            font-size: 24px;
+        }
+        
+        HorizontalBox {
+            Button {
+                text: "-";
+                clicked => { decrement(); }
+            }
+            
+            Button {
+                text: "+";
+                clicked => { increment(); }
+            }
+        }
+        
+        Button {
+            text: "Crash Test";
+            clicked => {
+                // Пример для точки останова
+                debug("Button clicked!");
+            }
+        }
+    }
+}
